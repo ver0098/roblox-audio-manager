@@ -1,0 +1,50 @@
+{
+  "name": "roblox-audio-manager",
+  "productName": "Roblox Audio Manager",
+  "version": "1.0.0",
+  "description": "Local Windows desktop app to upload, migrate and manage Roblox audio with official APIs.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "package": "electron-builder --win nsis zip --x64 --publish never"
+  },
+  "author": "ver0098 <ver8793@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.ver0098.robloxaudiomanager",
+    "productName": "Roblox Audio Manager",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "README.md",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Roblox Audio Manager",
+      "deleteAppDataOnUninstall": false
+    },
+    "artifactName": "${productName} ${version} ${arch}.${ext}"
+  }
+}
